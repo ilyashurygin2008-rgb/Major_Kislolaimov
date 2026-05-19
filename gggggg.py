@@ -2,7 +2,7 @@
 from itertools import product
 from currency_converter import CurrencyConverter
 import telebot
-
+values2 = []
 bot = telebot.TeleBot('7461645384:AAHwdcv-VaJD6GhRwxiXY8XC2UX_v-oJ380')
 currency = CurrencyConverter()
 
@@ -32,7 +32,7 @@ def start(message):
      bot.register_next_step_handler(message, on_click)
 
 def on_click(message):
-    values2 = []
+    global values2
     curs = ['USD','EUR','RUB','GBP','JPY','CNY','CAD','CHF','TRY','KZT']
     values = list(product(curs, repeat = 2))
     for i in range(len(values)):
@@ -46,7 +46,7 @@ def checker(message):
     global values2
     val = message.text
     val2 = message.text
-    for i in range(values2):
+    for i in range(len(values2)):
         if val == values2[i]:
            res = values2[i].split('/')
            if isinstance(val2, int):
