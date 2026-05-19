@@ -28,7 +28,7 @@ def start(message):
     \n'TRY': 'Турецкая лира',
     \n'KZT': 'Казахстанский тенге''', 'напишите валюты которые хотите конвертировать'
     '\nпример: USD/RUS (перевод из долларов в рубли)')
-     bot.send_invoice(message.chat.id,'Перевод валют')
+     bot.send_message(message.chat.id,'Перевод валют')
      bot.register_next_step_handler(message, on_click)
 
 def on_click(message):
