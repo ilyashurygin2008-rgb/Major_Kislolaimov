@@ -51,7 +51,7 @@ def checker(message):
            res = values2[i].split('/')
            if isinstance(val2, int):
                resul = currency.convert(val2, res[0], res[1])
-               bot.send_message(message.chat.id,'Успешная конвертация!')
+               bot.send_message(message.chat.id,f"{res[0]} в {res[1]} = {resul}")
 
 bot.polling(non_stop=True)
 
